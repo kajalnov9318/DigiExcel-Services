@@ -1,0 +1,17 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview --port 3000 --host 0.0.0.0",
+    "preview": "vite preview --port 3000 --host 0.0.0.0",
+    "clean": "rm -rf dist",
+    "lint": "node --check js/app.js js/data.js js/icons.js js/heroEffects.js js/marquee.js js/visualizers.js js/pages.js"
+  },
+  "dependencies": {
+    "vite": "^8.3.0"
+  }
+}
