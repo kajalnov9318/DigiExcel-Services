@@ -27,9 +27,7 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-/* ==========================================================================
-   1. Pure Vanilla JS Hero Digital Data Stream Canvas
-   ========================================================================== */
+/*1. Pure Vanilla JS Hero Digital Data Stream Canvas */
 export function initHeroDataStream(canvas, prefersReducedMotion = false) {
   if (!canvas) return () => {};
   const ctx = canvas.getContext('2d');
@@ -235,9 +233,9 @@ export function initHeroDataStream(canvas, prefersReducedMotion = false) {
   };
 }
 
-/* ==========================================================================
+/* 
    2. Pure Vanilla JS Animated In-Place Hero Robot (Transparent Canvas)
-   ========================================================================== */
+   */
 export function initHeroRobot(canvas, prefersReducedMotion = false) {
   if (!canvas) return () => {};
   const ctx = canvas.getContext('2d');

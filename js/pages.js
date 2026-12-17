@@ -487,14 +487,6 @@ export function renderHomePage() {
                   </button>
                 </div>
               </div>
-
-              <div class="hero-meta-strip">
-                <span style="font-weight:600;color:#ffffff">Founded ${COMPANY_INFO.foundedYear}</span>
-                <span style="color:#6366f1" aria-hidden="true">•</span>
-                <span>${escapeHtml(COMPANY_INFO.shortLocation)}</span>
-                <span style="color:#6366f1" aria-hidden="true">•</span>
-                <span>India · US · UAE · UK · Global</span>
-              </div>
             </div>
 
             <!-- Right Column: Unboxed Animated Robot in Place (Transparent Canvas) -->
@@ -531,52 +523,48 @@ export function renderHomePage() {
               </div>
             </div>
           </div>
-
-          ${renderClientMarqueeHtml()}
         </div>
+
+        ${renderClientMarqueeHtml()}
       </section>
 
       <!-- 3. INTERACTIVE 5-PRACTICE SHOWCASE -->
       <section class="bg-white section-pad border-b-slate">
         <div class="container">
-          <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:3rem">
-            <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem">
-              <div style="max-width:40rem">
-                <p class="eyebrow-mono">What We Do</p>
-                <h2 class="heading-lg">Five connected practices across the product lifecycle.</h2>
-              </div>
-              <a href="/services" data-nav="/services" class="link-subtle">
-                <span>View Full Services Directory</span>
-                ${ICONS.arrowRight('w-4 h-4')}
-              </a>
+          <div class="practice-section-head">
+            <div>
+              <p class="eyebrow-mono">What We Do</p>
+              <h2 class="heading-lg">Five practices built to ship together.</h2>
             </div>
+            <a href="/services" data-nav="/services" class="link-subtle">
+              <span>Full Services Directory</span>
+              ${ICONS.arrowRight('w-4 h-4')}
+            </a>
           </div>
 
-          <div class="grid-12 items-stretch">
-            <div class="lg-span-5 practice-selector-list" data-practice-list>
-              ${SERVICES.map(
-                (service, idx) => `
+          <div class="practice-showcase-shell">
+            <div class="practice-rail" data-practice-list>
+              ${SERVICES.map((service, idx) => {
+                const meta = PRACTICE_VISUALS[service.slug] || PRACTICE_VISUALS['product-engineering'];
+                return `
                 <button
                   type="button"
                   class="practice-tab-btn${idx === 0 ? ' is-active' : ''}"
                   data-practice-slug="${escapeHtml(service.slug)}"
                 >
-                  <div style="display:flex;align-items:center;gap:0.75rem">
-                    <span class="practice-num" style="font-family:var(--font-mono);font-size:0.75rem;color:${
-                      idx === 0 ? 'var(--coral-400)' : 'var(--slate-500)'
-                    }">${escapeHtml(service.number)}</span>
-                    <span style="font-family:var(--font-display);font-size:0.875rem;font-weight:700">${escapeHtml(
-                      service.title
-                    )}</span>
+                  <div class="practice-tab-main">
+                    <span class="practice-num">${escapeHtml(service.number)}</span>
+                    <div class="practice-tab-copy">
+                      <span class="practice-tab-title">${escapeHtml(service.title)}</span>
+                      <span class="practice-tab-hint">${escapeHtml(meta.hint)}</span>
+                    </div>
                   </div>
-                  <span class="practice-arrow" style="color:${
-                    idx === 0 ? 'var(--coral-400)' : 'var(--slate-400)'
-                  }">${ICONS.arrowRight('w-4 h-4')}</span>
-                </button>`
-              ).join('')}
+                  <span class="practice-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+                </button>`;
+              }).join('')}
             </div>
 
-            <div class="lg-span-7 practice-preview-panel" id="home-practice-preview">
+            <div class="practice-preview-panel" id="home-practice-preview">
               ${renderHomePracticeDetail(initialPractice)}
             </div>
           </div>
@@ -659,46 +647,94 @@ export function renderHomePage() {
   `;
 }
 
+const PRACTICE_VISUALS = {
+  'product-engineering': {
+    image: '/src/assets/images/engineering_blueprint_gold_1797312687387.jpg',
+    hint: 'SaaS · Portals · APIs',
+    takeaway: 'Scalable SaaS platforms, enterprise portals, and cloud APIs.',
+  },
+  'ai-automation': {
+    image: '/src/assets/images/practice_ai_automation_1797493409312.jpg',
+    hint: 'Agents · RAG · OCR',
+    takeaway: 'Production AI agents, document workflows, and private RAG.',
+  },
+  'creative-studio': {
+    image: '/src/assets/images/creative_studio_gold_1797311030243.jpg',
+    hint: 'UI/UX · Design Systems',
+    takeaway: 'Conversion-ready interfaces, design systems, and product visuals.',
+  },
+  'commerce-growth': {
+    image: '/src/assets/images/practice_commerce_growth_1797493409003.jpg',
+    hint: 'Marketplaces · A+ · Ads',
+    takeaway: 'Marketplace storefronts, catalog ops, and profitable ad growth.',
+  },
+  'digital-growth-seo-aeo': {
+    image: '/src/assets/images/practice_seo_aeo_1797493408933.jpg',
+    hint: 'SEO · Schema · AEO',
+    takeaway: 'Technical SEO, schema depth, and AI answer visibility.',
+  },
+};
+
 function renderHomePracticeDetail(practice) {
+  const visual = PRACTICE_VISUALS[practice.slug] || PRACTICE_VISUALS['product-engineering'];
+
   return `
-    <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
-        <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--coral-700);text-transform:uppercase;letter-spacing:0.06em">
-          Practice ${escapeHtml(practice.number)}
-        </span>
-        <span style="color:var(--navy-900)">${getServiceIcon(practice.slug, 'w-5 h-5')}</span>
-      </div>
-      <h3 class="heading-md" style="margin-top:0.75rem">${escapeHtml(practice.title)}</h3>
-      <p style="font-size:0.875rem;color:var(--slate-700);font-weight:500;margin-top:0.5rem">${escapeHtml(
-        practice.tagline
-      )}</p>
-      <p class="body-copy" style="font-size:0.875rem;margin-top:1rem">${escapeHtml(practice.heroDescription)}</p>
+    <div class="practice-stage-enter">
+      <div class="practice-visual-stage" data-practice-stage>
+        <img
+          src="${escapeHtml(visual.image)}"
+          alt="${escapeHtml(practice.title)}"
+          class="practice-visual-img"
+          loading="lazy"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+        <div class="practice-visual-scrim" aria-hidden="true"></div>
+        <div class="practice-visual-grid" aria-hidden="true"></div>
+        <div class="practice-scan-beam" aria-hidden="true"></div>
 
-      <div class="grid-sm-2" style="gap:0.75rem;margin-top:1.5rem">
-        ${practice.includes
-          .slice(0, 4)
-          .map(
-            (inc) => `
-          <div class="practice-deliverable-item">
-            <span style="color:var(--coral-700);margin-top:2px">${ICONS.check('w-3-5 h-3-5')}</span>
-            <span>${escapeHtml(inc.title)}</span>
-          </div>`
-          )
-          .join('')}
-      </div>
-    </div>
+        <svg class="practice-orbit-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <circle cx="60" cy="60" r="46" stroke="rgba(199,210,254,0.22)" stroke-width="1" stroke-dasharray="4 6" class="practice-orbit-outer" />
+          <circle cx="60" cy="60" r="30" stroke="rgba(255,88,33,0.45)" stroke-width="1.25" stroke-dasharray="14 8" class="practice-orbit-inner" />
+          <circle cx="60" cy="14" r="3.2" fill="#ff5821" class="practice-orbit-node" />
+          <circle cx="60" cy="60" r="4" fill="rgba(255,255,255,0.85)" />
+        </svg>
 
-    <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--slate-200);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem">
-      <a href="/services/${escapeHtml(practice.slug)}" data-nav="/services/${escapeHtml(
-    practice.slug
-  )}" class="btn-navy">
-        <span>Explore ${escapeHtml(practice.shortTitle)}</span>
-        ${ICONS.arrowRight('w-4 h-4')}
-      </a>
-      <button type="button" class="link-coral" data-open-discovery="${escapeHtml(practice.title)}">
-        <span>Discuss Scope</span>
-        ${ICONS.arrowUpRight('w-3-5 h-3-5')}
-      </button>
+        <div class="practice-stage-topline">
+          <span class="practice-live-badge">
+            <span class="practice-live-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(practice.number)} · ${escapeHtml(practice.shortTitle)}</span>
+          </span>
+          <span class="practice-stage-icon" aria-hidden="true">
+            ${getServiceIcon(practice.slug, 'w-4 h-4')}
+          </span>
+        </div>
+      </div>
+
+      <div class="practice-stage-footer">
+        <div class="practice-stage-copy">
+          <h3 class="practice-stage-title">${escapeHtml(practice.title)}</h3>
+          <p class="practice-stage-summary">${escapeHtml(visual.takeaway)}</p>
+        </div>
+        <div class="practice-stage-actions">
+          <a
+            href="/services/${escapeHtml(practice.slug)}"
+            data-nav="/services/${escapeHtml(practice.slug)}"
+            class="digi-cta-gradient practice-cta-btn"
+          >
+            <span>Explore</span>
+            ${ICONS.arrowRight('w-4 h-4')}
+          </a>
+          <button
+            type="button"
+            class="btn-outline-dark practice-cta-btn"
+            data-open-discovery="${escapeHtml(practice.title)}"
+          >
+            <span>Discuss Scope</span>
+            ${ICONS.arrowUpRight('w-3-5 h-3-5')}
+          </button>
+        </div>
+      </div>
     </div>
   `;
 }
@@ -729,18 +765,37 @@ export function mountHomePage(container, navigate, prefersReducedMotion) {
       if (!practice) return;
 
       listEl.querySelectorAll('[data-practice-slug]').forEach((el) => {
-        const active = el === btn;
-        el.classList.toggle('is-active', active);
-        const num = el.querySelector('.practice-num');
-        const arrow = el.querySelector('.practice-arrow');
-        if (num) num.style.color = active ? 'var(--coral-400)' : 'var(--slate-500)';
-        if (arrow) arrow.style.color = active ? 'var(--coral-400)' : 'var(--slate-400)';
+        el.classList.toggle('is-active', el === btn);
       });
 
       previewEl.innerHTML = renderHomePracticeDetail(practice);
     };
     listEl.addEventListener('click', onPracticeClick);
     cleanups.push(() => listEl.removeEventListener('click', onPracticeClick));
+
+    if (!prefersReducedMotion) {
+      const onPointerMove = (e) => {
+        const stage = previewEl.querySelector('[data-practice-stage]');
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        stage.style.setProperty('--px', `${(x * -8).toFixed(2)}px`);
+        stage.style.setProperty('--py', `${(y * -6).toFixed(2)}px`);
+      };
+      const onPointerLeave = () => {
+        const stage = previewEl.querySelector('[data-practice-stage]');
+        if (!stage) return;
+        stage.style.setProperty('--px', '0px');
+        stage.style.setProperty('--py', '0px');
+      };
+      previewEl.addEventListener('pointermove', onPointerMove);
+      previewEl.addEventListener('pointerleave', onPointerLeave);
+      cleanups.push(() => {
+        previewEl.removeEventListener('pointermove', onPointerMove);
+        previewEl.removeEventListener('pointerleave', onPointerLeave);
+      });
+    }
   }
 
   return () => cleanups.forEach((fn) => fn());

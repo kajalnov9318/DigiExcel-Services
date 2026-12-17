@@ -483,18 +483,20 @@ export const SERVICES = [
 ];
 
 export const CLIENT_MARKS = [
+  { name: 'Wigzo', sector: 'MarTech & SaaS', logo: '/assets/clients/wigzo.png' },
+  { name: 'Bitxia', sector: 'Technology', logo: '/assets/clients/bitxia.png' },
+  { name: 'Sutraa Techno', sector: 'Enterprise Solutions', logo: '/assets/clients/sutraa.png' },
+  { name: 'College Option', sector: 'EdTech & Reviews', logo: '/assets/clients/college-option.png' },
+  { name: 'Way2Writers', sector: 'Content & Publishing', logo: '/assets/clients/way2writers.png' },
+  { name: 'BTB Digital', sector: 'Digital Commerce', logo: '/assets/clients/btb.png' },
   { name: 'TP-Link', sector: 'Networking & Hardware' },
   { name: 'Kioxia', sector: 'Semiconductor & Memory' },
   { name: 'Stride One', sector: 'Financial Services' },
   { name: 'PerfectID', sector: 'Telecom & Identity' },
   { name: 'BitsProof', sector: 'Digital Identity & AI' },
-  { name: 'Bitxia', sector: 'Technology' },
-  { name: 'Wigzo', sector: 'MarTech & SaaS' },
   { name: 'Startup Pedia', sector: 'Digital Media' },
   { name: 'Avook', sector: 'Consumer Technology' },
-  { name: 'Sutraa Techno', sector: 'Enterprise Solutions' },
   { name: 'SpecX', sector: 'Technology & Commerce' },
-  { name: 'College Option', sector: 'EdTech & Reviews' },
 ];
 
 export const CASE_STUDIES = [

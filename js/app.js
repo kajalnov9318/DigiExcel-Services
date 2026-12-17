@@ -38,7 +38,9 @@ const prefersReducedMotion =
 let currentCleanup = () => {};
 let megaMenuOpen = false;
 let mobileDrawerOpen = false;
+let mobileServicesOpen = false;
 let megaCloseTimer = null;
+let activeMegaPreviewSlug = SERVICES[0]?.slug || 'product-engineering';
 
 function normalizePath(path) {
   const clean = (path || '/').split('?')[0].split('#')[0];
@@ -331,11 +333,56 @@ function updateDocumentMeta(pathname) {
 /* ==========================================================================
    Header, Mega Menu, Mobile Drawer & Scroll Progress
    ========================================================================== */
+function renderMegaPreviewHtml(slug) {
+  const svc = SERVICES.find((s) => s.slug === slug) || SERVICES[0];
+  return `
+    <div class="mega-preview-inner">
+      <div>
+        <div class="mega-preview-meta">
+          <span class="eyebrow-mono" style="margin:0">Practice ${escapeHtml(svc.number)}</span>
+          <span class="mega-preview-count">05 Practices</span>
+        </div>
+        <h3 class="heading-sm" style="margin-top:0.5rem;margin-bottom:0.45rem">${escapeHtml(svc.title)}</h3>
+        <p style="font-size:0.8125rem;color:var(--slate-600);line-height:1.55">${escapeHtml(svc.tagline)}</p>
+        <ul class="mega-preview-list">
+          ${svc.includes
+            .slice(0, 3)
+            .map(
+              (item) => `
+            <li>
+              <span class="mega-preview-dot" aria-hidden="true"></span>
+              <span>${escapeHtml(item.title)}</span>
+            </li>`
+            )
+            .join('')}
+        </ul>
+      </div>
+      <div class="mega-preview-footer">
+        <a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(svc.slug)}" class="link-coral">
+          <span>Explore ${escapeHtml(svc.shortTitle)}</span>
+          ${ICONS.arrowRight('w-4 h-4')}
+        </a>
+        <a href="/services" data-nav="/services" class="link-subtle" style="font-size:0.75rem">
+          <span>All Services</span>
+        </a>
+      </div>
+    </div>
+  `;
+}
+
 function renderHeader(currentPath) {
   if (!headerRoot) return;
   const path = normalizePath(currentPath);
   const isServicesActive = path === '/services' || path.startsWith('/services/');
   const isWorkActive = path === '/work' || path.startsWith('/work/');
+
+  if (path.startsWith('/services/')) {
+    const matchedSlug = path.replace('/services/', '');
+    if (SERVICES.some((s) => s.slug === matchedSlug)) {
+      activeMegaPreviewSlug = matchedSlug;
+    }
+  }
+  mobileServicesOpen = isServicesActive;
 
   headerRoot.innerHTML = `
     <div class="container">
@@ -344,7 +391,8 @@ function renderHeader(currentPath) {
           <img src="/assets/brand/logo.png" alt="DigiExcel Services" class="brand-logo" />
         </a>
 
-        <nav class="desktop-nav" aria-label="Primary Navigation">
+        <nav class="desktop-nav" id="desktop-nav" aria-label="Primary Navigation">
+          <span class="desktop-nav-indicator" id="desktop-nav-indicator" aria-hidden="true"></span>
           <div style="position:relative" id="mega-menu-trigger-wrap">
             <button
               type="button"
@@ -381,16 +429,18 @@ function renderHeader(currentPath) {
             class="btn-primary btn-primary-sm header-cta-desktop"
             data-open-discovery=""
           >
-            Book a Discovery Call
+            <span>Book a Discovery Call</span>
+            ${ICONS.arrowRight('w-3-5 h-3-5')}
           </button>
           <button
             type="button"
             id="mobile-menu-toggle"
-            class="mobile-menu-btn"
+            class="mobile-menu-btn${mobileDrawerOpen ? ' is-open' : ''}"
             aria-label="${mobileDrawerOpen ? 'Close navigation menu' : 'Open navigation menu'}"
             aria-expanded="${mobileDrawerOpen ? 'true' : 'false'}"
           >
             ${mobileDrawerOpen ? ICONS.x('w-5 h-5') : ICONS.menu('w-5 h-5')}
+            <span>${mobileDrawerOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
@@ -400,37 +450,26 @@ function renderHeader(currentPath) {
     <div id="desktop-mega-menu" class="mega-menu${megaMenuOpen ? ' is-open' : ''}">
       <div class="container">
         <div class="mega-menu-grid">
-          <div class="mega-menu-intro">
-            <div>
-              <p class="eyebrow-mono">What We Do</p>
-              <h3 class="heading-sm" style="margin-bottom:0.5rem">Five Connected Practices</h3>
-              <p style="font-size:0.875rem;color:var(--slate-600);line-height:1.6">
-                Start with a single sprint or engage an integrated product engineering, AI, creative, commerce, and growth team.
-              </p>
-            </div>
-            <div style="margin-top:1.5rem">
-              <a href="/services" data-nav="/services" class="link-coral">
-                <span>View All Services Overview</span>
-                ${ICONS.arrowRight('w-4 h-4')}
-              </a>
-            </div>
+          <div class="mega-menu-intro" id="mega-preview-pane">
+            ${renderMegaPreviewHtml(activeMegaPreviewSlug)}
           </div>
 
           <div class="mega-menu-cards">
             ${SERVICES.map(
               (svc) => `
-              <a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(
-                svc.slug
-              )}" class="mega-card${path === `/services/${svc.slug}` ? ' is-active' : ''}">
+              <a
+                href="/services/${escapeHtml(svc.slug)}"
+                data-nav="/services/${escapeHtml(svc.slug)}"
+                data-mega-slug="${escapeHtml(svc.slug)}"
+                class="mega-card${path === `/services/${svc.slug}` ? ' is-active' : ''}${
+                  activeMegaPreviewSlug === svc.slug ? ' is-previewing' : ''
+                }"
+              >
                 <div class="mega-card-head">
                   <span class="mega-card-title">${escapeHtml(svc.title)}</span>
-                  <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--coral-700)">${escapeHtml(
-                    svc.number
-                  )}</span>
+                  <span class="mega-card-num">${escapeHtml(svc.number)}</span>
                 </div>
-                <p style="font-size:0.75rem;color:var(--slate-600);line-height:1.5">${escapeHtml(
-                  svc.summary
-                )}</p>
+                <p class="mega-card-desc">${escapeHtml(svc.summary)}</p>
               </a>`
             ).join('')}
           </div>
@@ -439,40 +478,69 @@ function renderHeader(currentPath) {
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="mobile-drawer${mobileDrawerOpen ? '' : ' hidden'}">
-      <div style="display:flex;flex-direction:column;gap:0.25rem">
-        <a href="/services" data-nav="/services" class="mobile-link${
-          path === '/services' ? ' is-active' : ''
-        }">What We Do (Overview)</a>
-        <div class="mobile-sublist">
-          ${SERVICES.map(
-            (svc) => `
-            <a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(
-              svc.slug
-            )}" class="mobile-sublink${
-              path === `/services/${svc.slug}` ? ' is-active' : ''
-            }">${escapeHtml(svc.number)} · ${escapeHtml(svc.title)}</a>`
-          ).join('')}
+    <div id="mobile-drawer" class="mobile-drawer${mobileDrawerOpen ? ' is-open' : ''}" aria-hidden="${
+      mobileDrawerOpen ? 'false' : 'true'
+    }">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-accordion">
+          <button
+            type="button"
+            id="mobile-services-toggle"
+            class="mobile-link mobile-accordion-trigger${isServicesActive ? ' is-active' : ''}"
+            aria-expanded="${mobileServicesOpen ? 'true' : 'false'}"
+          >
+            <span>What We Do</span>
+            <span class="nav-chevron${mobileServicesOpen ? ' is-open' : ''}">${ICONS.chevronDown('w-4 h-4')}</span>
+          </button>
+          <div id="mobile-services-list" class="mobile-sublist${mobileServicesOpen ? ' is-open' : ''}">
+            <a href="/services" data-nav="/services" class="mobile-sublink${
+              path === '/services' ? ' is-active' : ''
+            }">All Services Overview</a>
+            ${SERVICES.map(
+              (svc) => `
+              <a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(
+                svc.slug
+              )}" class="mobile-sublink${
+                path === `/services/${svc.slug}` ? ' is-active' : ''
+              }">${escapeHtml(svc.number)} · ${escapeHtml(svc.title)}</a>`
+            ).join('')}
+          </div>
         </div>
         <a href="/industries" data-nav="/industries" class="mobile-link${
           path === '/industries' ? ' is-active' : ''
-        }">Industries</a>
+        }">
+          <span>Industries</span>
+          <span class="mobile-link-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+        </a>
         <a href="/work" data-nav="/work" class="mobile-link${
           isWorkActive ? ' is-active' : ''
-        }">Our Work</a>
+        }">
+          <span>Our Work</span>
+          <span class="mobile-link-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+        </a>
         <a href="/about" data-nav="/about" class="mobile-link${
           path === '/about' ? ' is-active' : ''
-        }">About</a>
+        }">
+          <span>About</span>
+          <span class="mobile-link-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+        </a>
         <a href="/insights" data-nav="/insights" class="mobile-link${
           path === '/insights' ? ' is-active' : ''
-        }">Insights</a>
+        }">
+          <span>Insights</span>
+          <span class="mobile-link-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+        </a>
         <a href="/contact" data-nav="/contact" class="mobile-link${
           path === '/contact' ? ' is-active' : ''
-        }">Contact</a>
+        }">
+          <span>Contact</span>
+          <span class="mobile-link-arrow">${ICONS.arrowRight('w-4 h-4')}</span>
+        </a>
 
-        <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--slate-200)">
+        <div class="mobile-drawer-cta">
           <button type="button" class="btn-primary" style="width:100%" data-open-discovery="">
-            Book a Discovery Call
+            <span>Book a Discovery Call</span>
+            ${ICONS.arrowRight('w-4 h-4')}
           </button>
         </div>
       </div>
@@ -485,6 +553,29 @@ function renderHeader(currentPath) {
   updateScrollProgress();
 }
 
+function positionDesktopIndicator(targetEl) {
+  const nav = document.getElementById('desktop-nav');
+  const indicator = document.getElementById('desktop-nav-indicator');
+  if (!nav || !indicator) return;
+
+  const anchor = targetEl || nav.querySelector('.nav-link.is-active');
+  if (!anchor) {
+    indicator.style.opacity = '0';
+    return;
+  }
+
+  const navRect = nav.getBoundingClientRect();
+  const rect = anchor.getBoundingClientRect();
+  if (rect.width === 0 || navRect.width === 0) {
+    indicator.style.opacity = '0';
+    return;
+  }
+
+  indicator.style.width = `${rect.width}px`;
+  indicator.style.transform = `translateX(${rect.left - navRect.left}px)`;
+  indicator.style.opacity = '1';
+}
+
 function setMegaMenu(open) {
   megaMenuOpen = open;
   const menu = document.getElementById('desktop-mega-menu');
@@ -493,25 +584,48 @@ function setMegaMenu(open) {
   if (menu) menu.classList.toggle('is-open', open);
   if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (chev) chev.classList.toggle('is-open', open);
+  if (open && btn) {
+    positionDesktopIndicator(btn);
+  } else {
+    positionDesktopIndicator(null);
+  }
 }
 
 function setMobileDrawer(open) {
   mobileDrawerOpen = open;
   const drawer = document.getElementById('mobile-drawer');
   const btn = document.getElementById('mobile-menu-toggle');
-  if (drawer) drawer.classList.toggle('hidden', !open);
+  if (drawer) {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
   if (btn) {
+    btn.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-    btn.innerHTML = open ? ICONS.x('w-5 h-5') : ICONS.menu('w-5 h-5');
+    btn.innerHTML = `${open ? ICONS.x('w-5 h-5') : ICONS.menu('w-5 h-5')}<span>${open ? 'Close' : 'Menu'}</span>`;
   }
 }
 
+function updateMegaPreview(slug) {
+  if (!slug || slug === activeMegaPreviewSlug) return;
+  activeMegaPreviewSlug = slug;
+  const pane = document.getElementById('mega-preview-pane');
+  const megaMenu = document.getElementById('desktop-mega-menu');
+  if (pane) pane.innerHTML = renderMegaPreviewHtml(slug);
+  megaMenu?.querySelectorAll('[data-mega-slug]').forEach((card) => {
+    card.classList.toggle('is-previewing', card.getAttribute('data-mega-slug') === slug);
+  });
+}
+
 function bindHeaderEvents() {
+  const desktopNav = document.getElementById('desktop-nav');
   const megaBtn = document.getElementById('mega-menu-btn');
   const megaWrap = document.getElementById('mega-menu-trigger-wrap');
   const megaMenu = document.getElementById('desktop-mega-menu');
   const mobileToggle = document.getElementById('mobile-menu-toggle');
+  const mobileServicesToggle = document.getElementById('mobile-services-toggle');
+  const mobileServicesList = document.getElementById('mobile-services-list');
 
   const scheduleClose = () => {
     window.clearTimeout(megaCloseTimer);
@@ -531,6 +645,12 @@ function bindHeaderEvents() {
   megaMenu?.addEventListener('mouseenter', cancelClose);
   megaMenu?.addEventListener('mouseleave', scheduleClose);
 
+  megaMenu?.querySelectorAll('[data-mega-slug]').forEach((card) => {
+    const slug = card.getAttribute('data-mega-slug');
+    card.addEventListener('mouseenter', () => updateMegaPreview(slug));
+    card.addEventListener('focus', () => updateMegaPreview(slug));
+  });
+
   megaBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     setMegaMenu(!megaMenuOpen);
@@ -539,9 +659,30 @@ function bindHeaderEvents() {
   mobileToggle?.addEventListener('click', () => {
     setMobileDrawer(!mobileDrawerOpen);
   });
+
+  mobileServicesToggle?.addEventListener('click', () => {
+    mobileServicesOpen = !mobileServicesOpen;
+    mobileServicesToggle.setAttribute('aria-expanded', mobileServicesOpen ? 'true' : 'false');
+    mobileServicesToggle.querySelector('.nav-chevron')?.classList.toggle('is-open', mobileServicesOpen);
+    mobileServicesList?.classList.toggle('is-open', mobileServicesOpen);
+  });
+
+  if (desktopNav) {
+    desktopNav.querySelectorAll('.nav-link').forEach((item) => {
+      item.addEventListener('mouseenter', () => positionDesktopIndicator(item));
+      item.addEventListener('focus', () => positionDesktopIndicator(item));
+    });
+    desktopNav.addEventListener('mouseleave', () => {
+      if (!megaMenuOpen) positionDesktopIndicator(null);
+    });
+    window.requestAnimationFrame(() => positionDesktopIndicator(null));
+  }
 }
 
 function updateScrollProgress() {
+  if (headerRoot) {
+    headerRoot.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
   const bar = document.getElementById('scroll-progress-bar');
   if (!bar) return;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -861,6 +1002,18 @@ document.addEventListener('click', (e) => {
     const insideMenu = e.target.closest('#desktop-mega-menu') || e.target.closest('#mega-menu-btn');
     if (!insideMenu) setMegaMenu(false);
   }
+
+  if (mobileDrawerOpen) {
+    const insideDrawer = e.target.closest('#mobile-drawer') || e.target.closest('#mobile-menu-toggle');
+    if (!insideDrawer) setMobileDrawer(false);
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (megaMenuOpen) setMegaMenu(false);
+    if (mobileDrawerOpen) setMobileDrawer(false);
+  }
 });
 
 window.addEventListener('popstate', () => {
@@ -868,7 +1021,10 @@ window.addEventListener('popstate', () => {
 });
 
 window.addEventListener('scroll', updateScrollProgress, { passive: true });
-window.addEventListener('resize', updateScrollProgress, { passive: true });
+window.addEventListener('resize', () => {
+  updateScrollProgress();
+  positionDesktopIndicator(null);
+}, { passive: true });
 
 renderFooter();
 renderCurrentRoute(window.location.href, { pushHistory: false });
