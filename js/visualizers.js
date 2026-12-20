@@ -154,7 +154,7 @@ export function renderServiceVisualizer(slug) {
     const active = ARCH_LAYERS[0];
     return `
       <div class="visualizer-dark viz-card-pad" data-visualizer="${escapeHtml(slug)}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #1e1b4b;margin-bottom:1.25rem">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1rem;padding-bottom:1rem;border-bottom:1px solid #1e1b4b;margin-bottom:1.25rem">
           <div>
             <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--coral-400);text-transform:uppercase;letter-spacing:0.06em">Interactive Blueprint</p>
             <h3 style="font-size:1rem;font-weight:700;color:#ffffff;margin-top:0.25rem">Full-Stack System Architecture</h3>
@@ -188,7 +188,7 @@ export function renderServiceVisualizer(slug) {
     const active = AI_STEPS[0];
     return `
       <div class="visualizer-dark viz-card-pad" data-visualizer="${escapeHtml(slug)}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #1e1b4b;margin-bottom:1.25rem">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem 1rem;padding-bottom:1rem;border-bottom:1px solid #1e1b4b;margin-bottom:1.25rem">
           <div>
             <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--coral-400);text-transform:uppercase;letter-spacing:0.06em">Interactive Flow</p>
             <h3 style="font-size:1rem;font-weight:700;color:#ffffff;margin-top:0.25rem">Governed AI &amp; Document Pipeline</h3>

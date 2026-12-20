@@ -101,15 +101,18 @@ export function renderClientMarqueeHtml() {
         <div class="marquee-header">
           <div class="marquee-headline-row">
             <span class="marquee-accent-bar" aria-hidden="true"></span>
-            <h3 class="marquee-headline">
-              Trusted across
-              <button type="button" class="marquee-sector-trigger" data-sector-filter="technology">technology</button>,
-              <button type="button" class="marquee-sector-trigger" data-sector-filter="electronics">electronics</button>,
-              <button type="button" class="marquee-sector-trigger" data-sector-filter="fintech">fintech</button>,
-              <button type="button" class="marquee-sector-trigger" data-sector-filter="commerce">commerce</button>
-              &amp;
-              <button type="button" class="marquee-sector-trigger" data-sector-filter="education">education</button>
-            </h3>
+            <p class="marquee-headline">Trusted across</p>
+          </div>
+          <div class="marquee-sector-list" role="group" aria-label="Filter client logos by industry">
+            <button type="button" class="marquee-sector-trigger" data-sector-filter="technology">Technology</button>
+            <span class="marquee-sector-sep" aria-hidden="true"></span>
+            <button type="button" class="marquee-sector-trigger" data-sector-filter="electronics">Electronics</button>
+            <span class="marquee-sector-sep" aria-hidden="true"></span>
+            <button type="button" class="marquee-sector-trigger" data-sector-filter="fintech">Fintech</button>
+            <span class="marquee-sector-sep" aria-hidden="true"></span>
+            <button type="button" class="marquee-sector-trigger" data-sector-filter="commerce">Commerce</button>
+            <span class="marquee-sector-sep" aria-hidden="true"></span>
+            <button type="button" class="marquee-sector-trigger" data-sector-filter="education">Education</button>
           </div>
         </div>
       </div>
