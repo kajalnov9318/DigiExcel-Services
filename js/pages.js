@@ -13,9 +13,8 @@ import {
   WHY_DIGIEXCEL,
 } from './data.js';
 import { ICONS } from './icons.js';
-import { initHeroDataStream, initHeroRobot } from './heroEffects.js';
-import { renderClientMarqueeHtml, mountClientMarquee } from './marquee.js';
 import { renderServiceVisualizer, mountServiceVisualizer } from './visualizers.js';
+import { renderClientMarqueeHtml, mountClientMarquee } from './marquee.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -412,98 +411,99 @@ export function renderHomePage() {
 
   return `
     <div class="page-enter">
-      <!-- 1. HERO SECTION -->
-      <section class="hero-section dark-bg architectural-grid-dark border-b-indigo">
-        <canvas id="hero-stream-canvas" class="hero-stream-canvas" aria-hidden="true"></canvas>
-        <div class="hero-layer hero-scrim"></div>
-        <div class="hero-glow-orb" aria-hidden="true"></div>
+      <!-- 1. HERO SECTION (Digital Silk-style animated photo background + exact DigiExcel theme & content) -->
+      <section class="hero-section hero-reel border-b-indigo" data-hero-section data-split-hover="none">
+        <!-- Animated Full-Bleed Background Photo Reel -->
+        <div class="hero-reel-stage" aria-hidden="true">
+          <div class="hero-reel-slide hero-reel-slide-1">
+            <img
+              src="/src/assets/images/hero_reel_ai_systems_1797831130810.jpg"
+              alt=""
+              class="hero-reel-img"
+              decoding="async"
+              fetchpriority="high"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="hero-reel-slide hero-reel-slide-2">
+            <img
+              src="/src/assets/images/hero_reel_engineering_1797831130181.jpg"
+              alt=""
+              class="hero-reel-img"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="hero-reel-slide hero-reel-slide-3">
+            <img
+              src="/src/assets/images/hero_reel_digital_marketing_1797831805446.jpg"
+              alt=""
+              class="hero-reel-img"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <div class="hero-reel-slide hero-reel-slide-4">
+            <img
+              src="/src/assets/images/practice_seo_aeo_1797493408933.jpg"
+              alt=""
+              class="hero-reel-img"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          </div>
 
-        <svg class="hero-trace-svg" viewBox="0 0 1200 680" fill="none" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M 80 140 H 460 L 520 200 H 1120" stroke="#312e81" stroke-width="1" stroke-opacity="0.32" />
-          <path d="M 120 490 H 380 L 440 430 H 980" stroke="#312e81" stroke-width="1" stroke-opacity="0.28" />
-          <path d="M 80 140 H 460 L 520 200 H 1120" stroke="#ff5821" stroke-width="1.5" stroke-opacity="0.65" class="hero-trace-pulse" />
-        </svg>
+          <div class="hero-reel-tint"></div>
+          <div class="hero-reel-scrim"></div>
+          <div class="hero-reel-glow hero-reel-glow-indigo"></div>
+          <div class="hero-reel-glow hero-reel-glow-coral"></div>
+          <div class="hero-reel-grid"></div>
+        </div>
 
-        <div class="container hero-container">
-          <div class="hero-grid">
-            <!-- Enhanced Left Copy Column -->
-            <div class="hero-copy-col">
-              <div>
-                <div class="eyebrow-with-bar">
-                  <span class="eyebrow-bar" aria-hidden="true"></span>
-                  <p class="hero-eyebrow-text">
-                    Unified Digital Engineering, AI &amp; Growth Partner
-                  </p>
-                </div>
+        <!-- Centered Editorial Copy (Exact existing content from digiexcel.in & dgexcel.com) -->
+        <div class="container hero-split-container">
+          <div class="hero-split-content">
+            <p class="hero-split-eyebrow">Digital + Excellence · Enterprise AI-Powered Engineering &amp; Growth Partner</p>
 
-                <h1 class="heading-xl heading-hero" style="color:#ffffff">
-                  <span style="display:block">Engineering Is</span>
-                  <span style="display:block;color:#eef2ff">Where We Start.</span>
-                  <span class="hero-gradient-accent" style="margin-top:0.25rem">
-                    <span class="hero-gradient-text">Not Where We Stop.</span>
-                    <svg viewBox="0 0 380 10" fill="none" class="hero-underline-svg" aria-hidden="true">
-                      <path
-                        d="M2 7 C 100 2, 260 2, 378 6"
-                        stroke="url(#heroUnderlineGrad)"
-                        stroke-width="2.75"
-                        stroke-linecap="round"
-                      />
-                      <defs>
-                        <linearGradient id="heroUnderlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#ff750c" />
-                          <stop offset="100%" stop-color="#ef192d" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                  </span>
-                </h1>
+            <h1 class="hero-split-headline">
+              <span>From Ideas to</span>
+              <span>Intelligent Experiences.</span>
+            </h1>
 
-                <p class="hero-subcopy">
-                  We unite full-stack software engineering, practical AI automation, clear design systems, marketplace commerce, and technical SEO/AEO—so ambitious teams build once and scale everywhere.
-                </p>
+            <p class="hero-split-subcopy">
+              Your Dreams, Our Plans, Smart Outcomes — digital engineering, AI systems, creative studio, commerce growth, SEO/AEO, and digital marketing for enterprises, SaaS startups, and growing brands.
+            </p>
 
-                <div class="hero-pillars">
-                  <div>
-                    <p class="hero-pillar-label">01 · BUILD</p>
-                    <p class="hero-pillar-text">SaaS, Portals &amp; Cloud APIs</p>
-                  </div>
-                  <div>
-                    <p class="hero-pillar-label">02 · AUTOMATE</p>
-                    <p class="hero-pillar-text">RAG, OCR &amp; AI Workflows</p>
-                  </div>
-                  <div>
-                    <p class="hero-pillar-label">03 · GROW</p>
-                    <p class="hero-pillar-text">UI/UX, Commerce &amp; SEO/AEO</p>
-                  </div>
-                </div>
-
-                <div class="hero-cta-row">
-                  <a href="/services" data-nav="/services" class="digi-cta-gradient">
-                    <span>Explore Capabilities</span>
-                    ${ICONS.arrowRight('w-4 h-4')}
-                  </a>
-                  <button type="button" class="btn-outline-dark" data-open-discovery="">
-                    Book a Discovery Call
-                  </button>
-                </div>
-              </div>
+            <div class="hero-split-cta-row">
+              <a
+                href="/services/product-engineering"
+                data-nav="/services/product-engineering"
+                data-split-trigger="tech"
+                class="hero-split-btn hero-split-btn-tech"
+              >
+                <span>Product Engineering</span>
+              </a>
+              <a
+                href="/services/digital-growth-seo-aeo"
+                data-nav="/services/digital-growth-seo-aeo"
+                data-split-trigger="marketing"
+                class="hero-split-btn hero-split-btn-marketing"
+              >
+                <span>Growth &amp; Presence</span>
+              </a>
             </div>
 
-            <!-- Right Column: Unboxed Animated Robot in Place (Transparent Canvas) -->
-            <div class="hero-visual-col">
-              <div class="hero-robot-stage">
-                <canvas
-                  id="hero-robot-canvas"
-                  class="hero-robot-canvas"
-                  aria-label="Interactive animated DigiExcel robot mascot"
-                ></canvas>
-              </div>
+            <div class="hero-split-footer-link">
+              <button type="button" class="hero-split-discovery-link" data-open-discovery="">
+                <span>Book a Discovery Call</span>
+                ${ICONS.arrowRight('w-4 h-4')}
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 2. WHO WE ARE + SINGLE-LINE JS CLIENT MARQUEE -->
+      <!-- 2. WHO WE ARE -->
       <section class="light-tint section-pad border-b-slate">
         <div class="container">
           <div class="grid-12 items-start">
@@ -524,7 +524,6 @@ export function renderHomePage() {
             </div>
           </div>
         </div>
-
         ${renderClientMarqueeHtml()}
       </section>
 
@@ -742,14 +741,29 @@ function renderHomePracticeDetail(practice) {
 export function mountHomePage(container, navigate, prefersReducedMotion) {
   const cleanups = [];
 
-  const streamCanvas = container.querySelector('#hero-stream-canvas');
-  if (streamCanvas) {
-    cleanups.push(initHeroDataStream(streamCanvas, prefersReducedMotion));
-  }
+  const heroSection = container.querySelector('[data-hero-section]');
+  if (heroSection) {
+    const triggers = heroSection.querySelectorAll('[data-split-trigger]');
+    const onEnter = (side) => () => heroSection.setAttribute('data-split-hover', side);
+    const onLeave = () => heroSection.setAttribute('data-split-hover', 'none');
+    const triggerCleanups = [];
 
-  const robotCanvas = container.querySelector('#hero-robot-canvas');
-  if (robotCanvas) {
-    cleanups.push(initHeroRobot(robotCanvas, prefersReducedMotion));
+    triggers.forEach((btn) => {
+      const side = btn.getAttribute('data-split-trigger') || 'none';
+      const enterHandler = onEnter(side);
+      btn.addEventListener('pointerenter', enterHandler);
+      btn.addEventListener('focus', enterHandler);
+      btn.addEventListener('pointerleave', onLeave);
+      btn.addEventListener('blur', onLeave);
+      triggerCleanups.push(() => {
+        btn.removeEventListener('pointerenter', enterHandler);
+        btn.removeEventListener('focus', enterHandler);
+        btn.removeEventListener('pointerleave', onLeave);
+        btn.removeEventListener('blur', onLeave);
+      });
+    });
+
+    cleanups.push(() => triggerCleanups.forEach((fn) => fn()));
   }
 
   cleanups.push(mountClientMarquee(container, navigate, prefersReducedMotion));
@@ -1253,48 +1267,54 @@ function renderIndustryCards(capSlug) {
   return list
     .map(
       (ind, idx) => `
-      <div class="card-soft card-pad-lg" style="display:flex;flex-direction:column;justify-content:space-between">
-        <div>
-          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--coral-700)">0${
-            idx + 1
-          } · SECTOR</span>
-          <h2 class="heading-md" style="margin-top:0.5rem">${escapeHtml(ind.name)}</h2>
-          <p class="body-copy" style="font-size:0.9375rem;margin-top:0.75rem">${escapeHtml(
-            ind.summary
-          )}</p>
-
-          <p style="font-family:var(--font-mono);font-size:0.6875rem;color:var(--slate-500);text-transform:uppercase;letter-spacing:0.06em;margin-top:1.5rem;margin-bottom:0.75rem">
-            Common Operational Bottlenecks
-          </p>
-          <ul style="display:flex;flex-direction:column;gap:0.625rem">
-            ${ind.challenges
-              .map(
-                (c) => `
-              <li style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.875rem;color:var(--slate-700)">
-                <span style="color:var(--coral-700);margin-top:2px">${ICONS.check('w-4 h-4')}</span>
-                <span>${escapeHtml(c)}</span>
-              </li>`
-              )
-              .join('')}
-          </ul>
+      <article class="industry-card">
+        <div class="industry-card-media">
+          <img
+            src="${escapeHtml(ind.image)}"
+            alt="${escapeHtml(ind.name)}"
+            class="industry-card-img"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          <span class="industry-card-index">0${idx + 1}</span>
         </div>
 
-        <div style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--slate-200)">
-          <div style="display:flex;flex-wrap:wrap;gap:0.375rem;margin-bottom:0.875rem">
-            ${ind.relevantCapabilities
-              .map((slug) => {
-                const svc = SERVICES.find((s) => s.slug === slug);
-                return svc
-                  ? `<a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(
-                      svc.slug
-                    )}" class="tag-chip-white">${escapeHtml(svc.shortTitle)}</a>`
-                  : '';
-              })
-              .join('')}
+        <div class="industry-card-body">
+          <div class="industry-card-main">
+            <h2 class="industry-card-title">${escapeHtml(ind.name)}</h2>
+            <p class="industry-card-summary">${escapeHtml(ind.summary)}</p>
+
+            <ul class="industry-card-list">
+              ${ind.challenges
+                .map(
+                  (c) => `
+                <li>
+                  <span class="industry-card-check">${ICONS.check('w-4 h-4')}</span>
+                  <span>${escapeHtml(c)}</span>
+                </li>`
+                )
+                .join('')}
+            </ul>
           </div>
-          <p style="font-size:0.75rem;color:var(--slate-500)">${escapeHtml(ind.evidenceContext)}</p>
+
+          <div class="industry-card-footer">
+            <div class="industry-card-links">
+              ${ind.relevantCapabilities
+                .map((slug) => {
+                  const svc = SERVICES.find((s) => s.slug === slug);
+                  return svc
+                    ? `<a href="/services/${escapeHtml(svc.slug)}" data-nav="/services/${escapeHtml(
+                        svc.slug
+                      )}" class="tag-chip-white">${escapeHtml(svc.shortTitle)}</a>`
+                    : '';
+                })
+                .join('')}
+            </div>
+            <p class="industry-card-meta">${escapeHtml(ind.evidenceContext)}</p>
+          </div>
         </div>
-      </div>`
+      </article>`
     )
     .join('');
 }

@@ -8,7 +8,7 @@ import {
   mountEnquiryForm,
   mountIndustriesPage,
   mountInsightsPage,
-  mountServiceDetailPage,
+  mountServiceDetailPage, 
   mountServicesOverviewPage,
   mountWorkPage,
   renderAboutPage,
@@ -388,7 +388,8 @@ function renderHeader(currentPath) {
     <div class="container">
       <div class="header-inner">
         <a href="/" data-nav="/" class="brand-link" aria-label="DigiExcel Technologies Home">
-          <img src="/assets/brand/logo.png" alt="DigiExcel Services" class="brand-logo" />
+          <img src="/assets/brand/logo-white.png" alt="DigiExcel Services" class="brand-logo" />
+
         </a>
 
         <nav class="desktop-nav" id="desktop-nav" aria-label="Primary Navigation">

@@ -641,86 +641,74 @@ export const INDUSTRIES = [
   {
     id: 'technology-saas',
     name: 'Technology & SaaS',
-    summary:
-      'Designing, building, modernising, and growing scalable software products for technology ventures.',
+    image: '/src/assets/images/industry_tech_saas_1797835430977.jpg',
+    summary: 'Scalable SaaS platforms, APIs, and organic growth systems.',
     challenges: [
-      'Shipping testable MVPs without premature architectural debt',
-      'Unifying product design systems with rapid frontend and API delivery',
-      'Establishing technical SEO and AEO authority in competitive categories',
+      'Rapid MVP shipping with clean architecture',
+      'Technical SEO & AEO category authority',
     ],
     relevantCapabilities: ['product-engineering', 'ai-automation', 'creative-studio', 'digital-growth-seo-aeo'],
-    evidenceContext:
-      'Supported by work across Wigzo, Bitxia, BitsProof, and SpecX.',
+    evidenceContext: 'Wigzo · Bitxia · BitsProof · SpecX',
   },
   {
     id: 'retail-ecommerce',
     name: 'Retail & E-commerce',
-    summary:
-      'Connecting storefronts, marketplace operations, sponsored ads, and A+ creatives around commercial yield.',
+    image: '/src/assets/images/industry_retail_ecommerce_1797835434398.jpg',
+    summary: 'D2C storefronts, marketplace ops, and conversion-focused ads.',
     challenges: [
-      'Structuring multi-SKU catalogues for marketplace discovery algorithms',
-      'Eliminating wasted sponsored ad spend while improving listing conversion',
-      'Aligning D2C storefronts with marketplace and quick-commerce operations',
+      'Multi-SKU catalogue & listing optimisation',
+      'Sponsored ads & A+ creative yield',
     ],
     relevantCapabilities: ['commerce-growth', 'creative-studio', 'digital-growth-seo-aeo', 'product-engineering'],
-    evidenceContext:
-      'Backed by our Commerce Growth practice across marketplace ops and AMS ads.',
+    evidenceContext: 'Marketplace Ops · D2C · AMS Ads',
   },
   {
     id: 'telecom-networking',
     name: 'Telecom, Hardware & Channel Networks',
-    summary:
-      'Digitising distributed dealer and partner ecosystems alongside retail presence for hardware leaders.',
+    image: '/src/assets/images/industry_telecom_hardware_1797835434239.jpg',
+    summary: 'Digital partner portals and retail visibility for hardware leaders.',
     challenges: [
-      'Replacing spreadsheet channel claims with governed partner portals',
-      'Tracking regional stock movement, scheme eligibility, and rebate approvals',
-      'Maintaining consistent technical presentation across partner and retail channels',
+      'Governed dealer portals & claim tracking',
+      'Regional stock & scheme workflows',
     ],
     relevantCapabilities: ['product-engineering', 'ai-automation', 'commerce-growth'],
-    evidenceContext:
-      'Demonstrated via TP-Link Partner Portal and work with Kioxia and PerfectID.',
+    evidenceContext: 'TP-Link · Kioxia · PerfectID',
   },
   {
     id: 'financial-services',
     name: 'Financial Services & Fintech',
-    summary:
-      'Engineering secure onboarding flows, role-governed portals, and automated document workflows.',
+    image: '/src/assets/images/industry_fintech_services_1797835432780.jpg',
+    summary: 'Secure onboarding, RBAC portals, and automated workflows.',
     challenges: [
-      'Enforcing strict role-based access control and traceable audit logs',
-      'Automating document-heavy partner and customer onboarding workflows',
-      'Modernising legacy business processes without disrupting compliance standards',
+      'Role-based access & audit traceability',
+      'Automated document & KYC processing',
     ],
     relevantCapabilities: ['product-engineering', 'ai-automation', 'creative-studio'],
-    evidenceContext:
-      'Informed by enterprise identity and channel governance work with Stride One and BitsProof.',
+    evidenceContext: 'Stride One · BitsProof',
   },
   {
     id: 'education',
     name: 'Education & EdTech',
-    summary:
-      'Building searchable discovery portals and organic growth engines for student-focused platforms.',
+    image: '/src/assets/images/industry_education_edtech_1797835435367.jpg',
+    summary: 'Fast student discovery portals and organic search engines.',
     challenges: [
-      'Structuring large directories of courses, institutions, and reviews clearly',
-      'Improving organic search discoverability across high-intent student queries',
-      'Delivering fast, accessible web experiences across mobile networks',
+      'Structured course & college directories',
+      'High-intent student SEO & mobile speed',
     ],
     relevantCapabilities: ['product-engineering', 'digital-growth-seo-aeo', 'creative-studio'],
-    evidenceContext:
-      'Verified through our build and support partnership with College Option.',
+    evidenceContext: 'College Option',
   },
   {
     id: 'enterprise-services',
     name: 'Enterprise & Business Services',
-    summary:
-      'Streamlining internal workflows, document processing, knowledge retrieval, and corporate web presence.',
+    image: '/src/assets/images/industry_enterprise_services_1797835436486.jpg',
+    summary: 'Workflow automation, RAG knowledge hubs, and corporate web.',
     challenges: [
-      'Automating manual document processing and multi-department approval chains',
-      'Making institutional knowledge searchable via secure RAG and copilots',
-      'Aligning brand identity, corporate websites, and inbound search strategy',
+      'Multi-department approval automation',
+      'Secure internal AI search & copilots',
     ],
     relevantCapabilities: ['ai-automation', 'product-engineering', 'creative-studio', 'digital-growth-seo-aeo'],
-    evidenceContext:
-      'Grounded in DigiExcel’s roots in business process management and automation.',
+    evidenceContext: 'Enterprise BPM & Automation',
   },
 ];
 
